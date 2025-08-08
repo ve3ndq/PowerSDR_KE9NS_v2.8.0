@@ -50017,6 +50017,19 @@ namespace PowerSDR
 
                                 WWV_mutex.ReleaseMutex();
 
+                                // Publish RX1 spectrum over UDP (if enabled)
+                                if (PowerSDR.Networking.SpectrumPublishingConfig.Enabled && PowerSDR.Networking.SpectrumPublishingConfig.UseUdp)
+                                {
+                                    // Build metadata
+                                    long centerHz = Display.VFOA; // already in Hz
+                                    if (Display.RX1DSPMode == DSPMode.CWL) centerHz += Display.CWPitch;
+                                    else if (Display.RX1DSPMode == DSPMode.CWU) centerHz -= Display.CWPitch;
+                                    int lowHz = Display.RXDisplayLow;
+                                    int highHz = Display.RXDisplayHigh;
+                                    int sr = Display.SampleRate;
+                                    PowerSDR.Networking.SpectrumPublishService.PublishPanadapter(1, centerHz, lowHz, highHz, sr, Display.new_display_data);
+                                }
+
 #if (WRITE_FFT_TEST)
                                 for (int i = 0; i < Display.new_display_data.Length; i++)
                                     writer.Write(Display.new_display_data[i]);
@@ -50083,6 +50096,18 @@ namespace PowerSDR
                                 break;
                         }
                         Display.DataReadyBottom = true;
+
+                        // Publish RX2 spectrum over UDP (if enabled)
+                        if (PowerSDR.Networking.SpectrumPublishingConfig.Enabled && PowerSDR.Networking.SpectrumPublishingConfig.UseUdp)
+                        {
+                            long centerHz2 = Display.VFOB; // Hz
+                            if (Display.RX2DSPMode == DSPMode.CWL) centerHz2 += Display.CWPitch;
+                            else if (Display.RX2DSPMode == DSPMode.CWU) centerHz2 -= Display.CWPitch;
+                            int lowHz2 = Display.RXDisplayLow2;
+                            int highHz2 = Display.RXDisplayHigh2;
+                            int sr2 = Display.SampleRate;
+                            PowerSDR.Networking.SpectrumPublishService.PublishPanadapter(2, centerHz2, lowHz2, highHz2, sr2, Display.new_display_data_bottom);
+                        }
                     }
 
                     if (displaydidit)

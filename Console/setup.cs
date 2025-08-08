@@ -45,6 +45,7 @@ using System.Threading;
 using System.Windows.Forms;
 using System.Xml;
 using System.Xml.Linq;
+using PowerSDR.Networking;
 
 
 namespace PowerSDR
@@ -181,6 +182,9 @@ namespace PowerSDR
             comboCATRigType.Text = "PowerSDR";
 
             GetOptions();
+
+            // Sync Spectrum Publisher config from persisted UI values
+            SyncSpectrumPublisherConfigFromControls();
 
             if (comboDSPPhoneRXBuf.SelectedIndex < 0 || comboDSPPhoneRXBuf.SelectedIndex >= comboDSPPhoneRXBuf.Items.Count)
                 comboDSPPhoneRXBuf.SelectedIndex = comboDSPPhoneRXBuf.Items.Count - 1;
@@ -467,6 +471,58 @@ namespace PowerSDR
 
 
         } // setup
+
+        // Networking Tab - Spectrum Publisher helpers and handlers
+        private void SyncSpectrumPublisherConfigFromControls()
+        {
+            try
+            {
+                SpectrumPublishingConfig.Enabled = chkSpectrumPublishingEnable.Checked;
+                if (udSpectrumPublishPort != null)
+                    SpectrumPublishingConfig.Port = (int)udSpectrumPublishPort.Value;
+                if (udSpectrumPublishFps != null)
+                    SpectrumPublishingConfig.ThrottleFps = (int)udSpectrumPublishFps.Value;
+                if (chkSpectrumPublishRequireHello != null)
+                    SpectrumPublishingConfig.RequireHelloPrefix = chkSpectrumPublishRequireHello.Checked;
+                if (txtSpectrumPublishHelloPrefix != null)
+                    SpectrumPublishingConfig.HelloPrefix = txtSpectrumPublishHelloPrefix.Text;
+            }
+            catch { /* ignore if controls not ready in some contexts */ }
+        }
+
+        private void chkSpectrumPublishingEnable_CheckedChanged(object sender, System.EventArgs e)
+        {
+            SpectrumPublishingConfig.Enabled = chkSpectrumPublishingEnable.Checked;
+            if (!SpectrumPublishingConfig.Enabled)
+            {
+                SpectrumPublishService.Stop();
+            }
+        }
+
+        private void udSpectrumPublishPort_ValueChanged(object sender, System.EventArgs e)
+        {
+            SpectrumPublishingConfig.Port = (int)udSpectrumPublishPort.Value;
+            if (SpectrumPublishingConfig.Enabled)
+            {
+                // Apply port change by restarting publisher lazily
+                SpectrumPublishService.Stop();
+            }
+        }
+
+        private void udSpectrumPublishFps_ValueChanged(object sender, System.EventArgs e)
+        {
+            SpectrumPublishingConfig.ThrottleFps = (int)udSpectrumPublishFps.Value;
+        }
+
+        private void chkSpectrumPublishRequireHello_CheckedChanged(object sender, System.EventArgs e)
+        {
+            SpectrumPublishingConfig.RequireHelloPrefix = chkSpectrumPublishRequireHello.Checked;
+        }
+
+        private void txtSpectrumPublishHelloPrefix_TextChanged(object sender, System.EventArgs e)
+        {
+            SpectrumPublishingConfig.HelloPrefix = txtSpectrumPublishHelloPrefix.Text;
+        }
 
         protected override void Dispose(bool disposing)
         {
@@ -11548,7 +11604,7 @@ namespace PowerSDR
                     "It is *very* important that the database being imported was created with the same radio " +
                     "model currently in use.  Failure to do so can result is unpredictable behavior and " +
                     "possibly damage the radio if incorrect parameters are imported.\r\n\r\n" +
-                    "It is required to use the PowerSDR-DataTransfer™ utility included with this version of PowerSDR " +
+                    "It is required to use the PowerSDR-DataTransferï¿½ utility included with this version of PowerSDR " +
                     "for migrating users settings from different radio types rather than the Setup Export/Import feture.\r\n\r\n" +
                     "Please ensure that the database selected for import was created using the " +
                     "same radio model before importing a database.",
@@ -11572,7 +11628,7 @@ namespace PowerSDR
                             "same version of PowerSDR and radio model that is currently running.\r\n\r\n" +
                             "The import of databases that were not created PowerSDR v" + current_ver_num + " may result " +
                             "in errors due to database schema incompatibilities or differences in default values.\r\n\r\n" +
-                            "It is required to use the PowerSDR-DataTransfer™ utility included with this version of PowerSDR " +
+                            "It is required to use the PowerSDR-DataTransferï¿½ utility included with this version of PowerSDR " +
                             "for migrating users settings from different versions of PowerSDR rather than the Setup Export/Import feature.\r\n\r\n" +
                             "Please ensure that the database selected for import was created using PowerSDR v" + current_ver_num +
                             " before importing a database.", 
@@ -11591,7 +11647,7 @@ namespace PowerSDR
                     "same version of PowerSDR and radio model that is currently running.\r\n\r\n" +
                     "The import of databases that were not created PowerSDR v" + current_ver_num + " may result " +
                     "in errors due to database schema incompatibilities or differences in default values.\r\n\r\n" +
-                    "It is recommended to use the PowerSDR-DataTransfer™ utility included with this version of PowerSDR " +
+                    "It is recommended to use the PowerSDR-DataTransferï¿½ utility included with this version of PowerSDR " +
                     "for migrating users settings from different versions of PowerSDR rather than the Setup Export/Import feature.\r\n\r\n" +
                     "Do you want to continue the database import at your own risk?",
                     "Import Database?", MessageBoxButtons.YesNo, MessageBoxIcon.Question);

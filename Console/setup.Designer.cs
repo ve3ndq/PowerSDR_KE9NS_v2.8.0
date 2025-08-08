@@ -57,6 +57,16 @@ namespace PowerSDR
             this.label1 = new System.Windows.Forms.Label();
             this.btnConfigure = new System.Windows.Forms.Button();
             this.cbConsoleSelect = new System.Windows.Forms.ComboBox();
+            this.tpNetworking = new System.Windows.Forms.TabPage();
+            this.grpSpectrumPublisher = new System.Windows.Forms.GroupBoxTS();
+            this.chkSpectrumPublishRequireHello = new System.Windows.Forms.CheckBoxTS();
+            this.lblSpectrumPublishHelloPrefix = new System.Windows.Forms.LabelTS();
+            this.txtSpectrumPublishHelloPrefix = new System.Windows.Forms.TextBoxTS();
+            this.lblSpectrumPublishFps = new System.Windows.Forms.LabelTS();
+            this.udSpectrumPublishFps = new System.Windows.Forms.NumericUpDownTS();
+            this.lblSpectrumPublishPort = new System.Windows.Forms.LabelTS();
+            this.udSpectrumPublishPort = new System.Windows.Forms.NumericUpDownTS();
+            this.chkSpectrumPublishingEnable = new System.Windows.Forms.CheckBoxTS();
             this.tpAudio = new System.Windows.Forms.TabPage();
             this.tcAudio = new System.Windows.Forms.TabControl();
             this.tpAudioCard1 = new System.Windows.Forms.TabPage();
@@ -1375,6 +1385,10 @@ namespace PowerSDR
             ((System.ComponentModel.ISupportInitialize)(this.udHttpPort)).BeginInit();
             this.groupBoxTS1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.udSpeedPM)).BeginInit();
+            this.tpNetworking.SuspendLayout();
+            this.grpSpectrumPublisher.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.udSpectrumPublishFps)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.udSpectrumPublishPort)).BeginInit();
             this.grpAudioChannels.SuspendLayout();
             this.grpAudioMicInGain1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.udAudioMicGain1)).BeginInit();
@@ -1634,6 +1648,7 @@ namespace PowerSDR
             this.tcSetup.Controls.Add(this.tpExtCtrl);
             this.tcSetup.Controls.Add(this.tpCAT);
             this.tcSetup.Controls.Add(this.tpTests);
+            this.tcSetup.Controls.Add(this.tpNetworking);
             this.tcSetup.Location = new System.Drawing.Point(8, 12);
             this.tcSetup.Name = "tcSetup";
             this.tcSetup.SelectedIndex = 0;
@@ -1887,6 +1902,134 @@ namespace PowerSDR
             this.cbConsoleSelect.Size = new System.Drawing.Size(215, 21);
             this.cbConsoleSelect.TabIndex = 4;
             this.toolTip1.SetToolTip(this.cbConsoleSelect, "Supports Hercules MP3e2, MK2, MP3LE");
+            // 
+            // tpNetworking
+            // 
+            this.tpNetworking.BackColor = System.Drawing.SystemColors.Control;
+            this.tpNetworking.Controls.Add(this.grpSpectrumPublisher);
+            this.tpNetworking.Location = new System.Drawing.Point(4, 22);
+            this.tpNetworking.Name = "tpNetworking";
+            this.tpNetworking.Size = new System.Drawing.Size(584, 341);
+            this.tpNetworking.TabIndex = 11;
+            this.tpNetworking.Text = "Networking";
+            // 
+            // grpSpectrumPublisher
+            // 
+            this.grpSpectrumPublisher.Controls.Add(this.chkSpectrumPublishRequireHello);
+            this.grpSpectrumPublisher.Controls.Add(this.lblSpectrumPublishHelloPrefix);
+            this.grpSpectrumPublisher.Controls.Add(this.txtSpectrumPublishHelloPrefix);
+            this.grpSpectrumPublisher.Controls.Add(this.lblSpectrumPublishFps);
+            this.grpSpectrumPublisher.Controls.Add(this.udSpectrumPublishFps);
+            this.grpSpectrumPublisher.Controls.Add(this.lblSpectrumPublishPort);
+            this.grpSpectrumPublisher.Controls.Add(this.udSpectrumPublishPort);
+            this.grpSpectrumPublisher.Controls.Add(this.chkSpectrumPublishingEnable);
+            this.grpSpectrumPublisher.Location = new System.Drawing.Point(16, 16);
+            this.grpSpectrumPublisher.Name = "grpSpectrumPublisher";
+            this.grpSpectrumPublisher.Size = new System.Drawing.Size(552, 126);
+            this.grpSpectrumPublisher.TabIndex = 0;
+            this.grpSpectrumPublisher.TabStop = false;
+            this.grpSpectrumPublisher.Text = "Spectrum UDP Publisher";
+            // 
+            // chkSpectrumPublishRequireHello
+            // 
+            this.chkSpectrumPublishRequireHello.Image = null;
+            this.chkSpectrumPublishRequireHello.Location = new System.Drawing.Point(18, 92);
+            this.chkSpectrumPublishRequireHello.Name = "chkSpectrumPublishRequireHello";
+            this.chkSpectrumPublishRequireHello.Size = new System.Drawing.Size(160, 20);
+            this.chkSpectrumPublishRequireHello.TabIndex = 7;
+            this.chkSpectrumPublishRequireHello.Text = "Require HELLO Prefix";
+            this.chkSpectrumPublishRequireHello.CheckedChanged += new System.EventHandler(this.chkSpectrumPublishRequireHello_CheckedChanged);
+            // 
+            // lblSpectrumPublishHelloPrefix
+            // 
+            this.lblSpectrumPublishHelloPrefix.AutoSize = true;
+            this.lblSpectrumPublishHelloPrefix.Location = new System.Drawing.Point(196, 94);
+            this.lblSpectrumPublishHelloPrefix.Name = "lblSpectrumPublishHelloPrefix";
+            this.lblSpectrumPublishHelloPrefix.Size = new System.Drawing.Size(69, 13);
+            this.lblSpectrumPublishHelloPrefix.TabIndex = 6;
+            this.lblSpectrumPublishHelloPrefix.Text = "HELLO Text";
+            // 
+            // txtSpectrumPublishHelloPrefix
+            // 
+            this.txtSpectrumPublishHelloPrefix.Location = new System.Drawing.Point(272, 91);
+            this.txtSpectrumPublishHelloPrefix.Name = "txtSpectrumPublishHelloPrefix";
+            this.txtSpectrumPublishHelloPrefix.Size = new System.Drawing.Size(152, 20);
+            this.txtSpectrumPublishHelloPrefix.TabIndex = 5;
+            this.txtSpectrumPublishHelloPrefix.TextChanged += new System.EventHandler(this.txtSpectrumPublishHelloPrefix_TextChanged);
+            // 
+            // lblSpectrumPublishFps
+            // 
+            this.lblSpectrumPublishFps.AutoSize = true;
+            this.lblSpectrumPublishFps.Location = new System.Drawing.Point(196, 60);
+            this.lblSpectrumPublishFps.Name = "lblSpectrumPublishFps";
+            this.lblSpectrumPublishFps.Size = new System.Drawing.Size(26, 13);
+            this.lblSpectrumPublishFps.TabIndex = 4;
+            this.lblSpectrumPublishFps.Text = "FPS";
+            // 
+            // udSpectrumPublishFps
+            // 
+            this.udSpectrumPublishFps.Location = new System.Drawing.Point(272, 56);
+            this.udSpectrumPublishFps.Maximum = new decimal(new int[] {
+            60,
+            0,
+            0,
+            0});
+            this.udSpectrumPublishFps.Minimum = new decimal(new int[] {
+            1,
+            0,
+            0,
+            0});
+            this.udSpectrumPublishFps.Name = "udSpectrumPublishFps";
+            this.udSpectrumPublishFps.Size = new System.Drawing.Size(72, 20);
+            this.udSpectrumPublishFps.TabIndex = 3;
+            this.udSpectrumPublishFps.Value = new decimal(new int[] {
+            10,
+            0,
+            0,
+            0});
+            this.udSpectrumPublishFps.ValueChanged += new System.EventHandler(this.udSpectrumPublishFps_ValueChanged);
+            // 
+            // lblSpectrumPublishPort
+            // 
+            this.lblSpectrumPublishPort.AutoSize = true;
+            this.lblSpectrumPublishPort.Location = new System.Drawing.Point(16, 60);
+            this.lblSpectrumPublishPort.Name = "lblSpectrumPublishPort";
+            this.lblSpectrumPublishPort.Size = new System.Drawing.Size(29, 13);
+            this.lblSpectrumPublishPort.TabIndex = 2;
+            this.lblSpectrumPublishPort.Text = "Port";
+            // 
+            // udSpectrumPublishPort
+            // 
+            this.udSpectrumPublishPort.Location = new System.Drawing.Point(64, 56);
+            this.udSpectrumPublishPort.Maximum = new decimal(new int[] {
+            65535,
+            0,
+            0,
+            0});
+            this.udSpectrumPublishPort.Minimum = new decimal(new int[] {
+            1024,
+            0,
+            0,
+            0});
+            this.udSpectrumPublishPort.Name = "udSpectrumPublishPort";
+            this.udSpectrumPublishPort.Size = new System.Drawing.Size(88, 20);
+            this.udSpectrumPublishPort.TabIndex = 1;
+            this.udSpectrumPublishPort.Value = new decimal(new int[] {
+            49490,
+            0,
+            0,
+            0});
+            this.udSpectrumPublishPort.ValueChanged += new System.EventHandler(this.udSpectrumPublishPort_ValueChanged);
+            // 
+            // chkSpectrumPublishingEnable
+            // 
+            this.chkSpectrumPublishingEnable.Image = null;
+            this.chkSpectrumPublishingEnable.Location = new System.Drawing.Point(18, 24);
+            this.chkSpectrumPublishingEnable.Name = "chkSpectrumPublishingEnable";
+            this.chkSpectrumPublishingEnable.Size = new System.Drawing.Size(226, 20);
+            this.chkSpectrumPublishingEnable.TabIndex = 0;
+            this.chkSpectrumPublishingEnable.Text = "Enable UDP Spectrum Publishing";
+            this.chkSpectrumPublishingEnable.CheckedChanged += new System.EventHandler(this.chkSpectrumPublishingEnable_CheckedChanged);
             // 
             // tpAudio
             // 
@@ -2643,7 +2786,7 @@ namespace PowerSDR
             this.lblF3KFanTempThresh.Name = "lblF3KFanTempThresh";
             this.lblF3KFanTempThresh.Size = new System.Drawing.Size(88, 32);
             this.lblF3KFanTempThresh.TabIndex = 13;
-            this.lblF3KFanTempThresh.Text = "Fan Temp Threshold (°C):";
+            this.lblF3KFanTempThresh.Text = "Fan Temp Threshold (ï¿½C):";
             this.lblF3KFanTempThresh.Visible = false;
             // 
             // chkGenFLEX5000ExtRef
@@ -10224,7 +10367,7 @@ namespace PowerSDR
             this.udDSPLevelerThreshold.Name = "udDSPLevelerThreshold";
             this.udDSPLevelerThreshold.Size = new System.Drawing.Size(40, 20);
             this.udDSPLevelerThreshold.TabIndex = 6;
-            this.toolTip1.SetToolTip(this.udDSPLevelerThreshold, "This provides for a “threshold” AGC.  Irrespective of how weak a signal is, no ga" +
+            this.toolTip1.SetToolTip(this.udDSPLevelerThreshold, "This provides for a ï¿½thresholdï¿½ AGC.  Irrespective of how weak a signal is, no ga" +
         "in over this Max Gain is applied.");
             this.udDSPLevelerThreshold.Value = new decimal(new int[] {
             5,
@@ -10477,7 +10620,7 @@ namespace PowerSDR
             this.udDSPALCThreshold.Name = "udDSPALCThreshold";
             this.udDSPALCThreshold.Size = new System.Drawing.Size(48, 20);
             this.udDSPALCThreshold.TabIndex = 6;
-            this.toolTip1.SetToolTip(this.udDSPALCThreshold, "This provides for a “threshold” AGC.  Irrespective of how weak a signal is, no ga" +
+            this.toolTip1.SetToolTip(this.udDSPALCThreshold, "This provides for a ï¿½thresholdï¿½ AGC.  Irrespective of how weak a signal is, no ga" +
         "in over this Max Gain is applied.");
             this.udDSPALCThreshold.Value = new decimal(new int[] {
             120,
@@ -20662,6 +20805,16 @@ namespace PowerSDR
         private System.Windows.Forms.CheckBoxTS chkCATEnable8;
         private System.Windows.Forms.NumericUpDownTS udBandEdgeLineThick;
         private System.Windows.Forms.LabelTS lblBandLine;
+    private System.Windows.Forms.TabPage tpNetworking;
+    private System.Windows.Forms.GroupBoxTS grpSpectrumPublisher;
+    private System.Windows.Forms.CheckBoxTS chkSpectrumPublishingEnable;
+    private System.Windows.Forms.NumericUpDownTS udSpectrumPublishPort;
+    private System.Windows.Forms.LabelTS lblSpectrumPublishPort;
+    private System.Windows.Forms.NumericUpDownTS udSpectrumPublishFps;
+    private System.Windows.Forms.LabelTS lblSpectrumPublishFps;
+    private System.Windows.Forms.TextBoxTS txtSpectrumPublishHelloPrefix;
+    private System.Windows.Forms.LabelTS lblSpectrumPublishHelloPrefix;
+    private System.Windows.Forms.CheckBoxTS chkSpectrumPublishRequireHello;
     } // class setup
 
 

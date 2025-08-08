@@ -381,6 +381,11 @@
     <Compile Include="FilterForm.Designer.cs">
       <DependentUpon>FilterForm.cs</DependentUpon>
     </Compile>
+  <Compile Include="Networking\SpectrumFrame.cs" />
+  <Compile Include="Networking\SpectrumPublisher.cs" />
+  <Compile Include="Networking\SpectrumPublishingConfig.cs" />
+  <Compile Include="Networking\SpectrumUdpPublisher.cs" />
+  <Compile Include="Networking\SpectrumPublishService.cs" />
     <Compile Include="FLEX3000ATUForm.Designer.cs">
       <DependentUpon>FLEX3000ATUForm.cs</DependentUpon>
     </Compile>
